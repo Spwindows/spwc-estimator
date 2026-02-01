@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SP Window Cleaning – Instant Quote</title>
+
+<style>
+:root{
+  --brand:#1a4ed8;
+  --brand2:#5b8cff;
+  --bg:#f2f6ff;
+  --card:#fff;
+  --text:#0b0c10;
+  --muted:#64748b;
+  --radius:16px;
+}
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  padding-bottom:90px;
+}
+#app{max-width:760px;margin:auto;padding:14px;}
+.hero{
+  background:linear-gradient(135deg,var(--brand),var(--brand2));
+  padding:22px;
+  border-radius:var(--radius);
+  color:#fff;
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.hero-logo{
+  width:54px;height:54px;border-radius:999px;overflow:hidden;
+  background:rgba(255,255,255,.22);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:.75rem;
+}
+.hero-logo img{width:100%;height:100%;object-fit:cover;}
+.card{
+  background:#fff;padding:20px;border-radius:var(--radius);
+  box-shadow:0 6px 22px rgba(0,0,0,.06);margin-top:14px;
+}
+label{margin-top:10px;font-weight:600;display:block;}
+input,select,textarea{
+  width:100%;padding:12px;margin-top:6px;
+  border:1px solid #d6deeb;border-radius:12px;font-size:16px;
+}
+.addons-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.addon-box{border:1px solid #e6edf7;border-radius:12px;padding:10px;}
+.note{
+  background:#eef4ff;padding:10px;border-left:4px solid var(--brand);
+  border-radius:12px;margin-top:10px;
+}
+.estimate-box{
+  margin-top:16px;background:#f6f8ff;border-radius:16px;padding:16px;
+  display:none;
+}
+.btn{
+  padding:14px;border-radius:12px;border:none;width:100%;
+  font-weight:700;margin-top:12px;cursor:pointer;
+}
+.btn-primary{background:var(--brand);color:#fff;}
+#status{margin-top:10px;font-weight:700;text-align:center;}
+.footer{text-align:center;color:#94a3b8;margin-top:18px;font-size:.9rem;}
+
+.mobile-cta-bar{
+  position:fixed;left:0;right:0;bottom:0;
+  background:#0f172a;padding:8px;display:flex;gap:8px;
+}
+.mobile-cta-bar a{
+  flex:1;border:none;border-radius:999px;padding:10px 12px;font-weight:700;
+  text-align:center;text-decoration:none;color:#fff;display:block;
+  background:#1e293b;
+}
+.mobile-cta-bar .primary{background:#22c55e;color:#06210f;}
+@media(max-width:520px){
+  .addons-grid{grid-template-columns:1fr;}
+}
+.small{font-size:.9rem;color:var(--muted);}
+</style>
+</head>
+
+<body>
+<div id="app">
+
+<div class="hero">
+  <div class="hero-logo">
+    <img id="logoImg" src="logo.png" alt="SP Window Cleaning logo">
+  </div>
+  <div>
+    <h2 style="margin:0;">SP Window Cleaning</h2>
+    <div>Instant estimate & booking request</div>
+  </div>
+</div>
+
+<div class="card">
+
+<h3 style="margin-top:0;">1 & 2. Service & Extras</h3>
+
+<label>Total Windows</label>
+<input type="number" id="windows" min="0" placeholder="e.g. 24">
+
+<label>Add-ons</label>
+<div class="addons-grid">
+  <div class="addon-box">
+    <strong>Flyscreens</strong>
+    <input type="number" id="flyscreens" min="0" placeholder="e.g. 10">
+  </div>
+  <div class="addon-box">
+    <strong>Tracks (total)</strong>
+    <input type="number" id="tracks" min="0" placeholder="e.g. 22">
+    <div class="small" style="margin-top:6px;">Track buffer: +20% applied automatically when total tracks &gt; 10</div>
+  </div>
+</div>
+
+<label>Postcode (for pricing)</label>
+<input id="postcodeInput" inputmode="numeric" maxlength="4" placeholder="e.g. 3198">
+
+<div class="note">Basic clean only — heavy staining, bore water & builders debris priced separately.</div>
+
+<div class="estimate-box" id="estimateBox">
+  <h3 style="margin-top:0;">Your Estimated Price</h3>
+  <p><strong><span id="totalPrice">$0</span> (incl GST)</strong></p>
+  <p id="priceBreakdown" class="small"></p>
+  <p class="small">Minimum charge of $150 applies.</p>
+</div>
+
+<h3>3. Your details & preferred booking</h3>
+
+<form id="quoteForm" action="https://formsubmit.co/info@spwindowcleaning.com.au" method="POST">
+  <!-- FormSubmit controls -->
+  <input type="hidden" name="_subject" value="New SPWC estimator booking request">
+  <input type="hidden" name="_template" value="table">
+  <input type="hidden" name="_captcha" value="false">
+
+  <!-- Captured estimator values (hidden) -->
+  <input type="hidden" name="windows" id="h_windows">
+  <input type="hidden" name="flyscreens" id="h_flyscreens">
+  <input type="hidden" name="tracks" id="h_tracks">
+  <input type="hidden" name="postcode" id="h_postcode">
+  <input type="hidden" name="in_core_area" id="h_incore">
+  <input type="hidden" name="minutes_estimated" id="h_minutes">
+  <input type="hidden" name="hours_estimated" id="h_hours">
+  <input type="hidden" name="estimate" id="h_estimate">
+  <input type="hidden" name="summary" id="h_summary">
+
+  <label>Name</label><input id="name" name="name" required>
+  <label>Email</label><input id="email" name="email" type="email" required>
+  <label>Phone</label><input id="phone" name="phone" required>
+  <label>Address</label><textarea id="address" name="address" required></textarea>
+  <label>Message (optional)</label><textarea id="message" name="message" placeholder="Any notes, access, preferred day/time, etc."></textarea>
+
+  <button class="btn btn-primary" id="sendBtn" type="submit">Request booking</button>
+  <p id="status"></p>
+</form>
+
+</div>
+<div class="footer">© SP Window Cleaning</div>
+</div>
+
+<script>
+/* ========= Logo fallback for case-sensitive servers ========= */
+(function(){
+  const img = document.getElementById("logoImg");
+  img.onerror = function(){
+    // try common variants if user uploaded Logo.png etc.
+    if (img.dataset.tried) { img.style.display = "none"; img.parentElement.innerHTML = "SP<br>WC"; return; }
+    img.dataset.tried = "1";
+    img.src = "Logo.png";
+  };
+})();
+
+/* ========= DOM ========= */
+const windowsEl = document.getElementById("windows");
+const flyEl = document.getElementById("flyscreens");
+const tracksEl = document.getElementById("tracks");
+const pcEl = document.getElementById("postcodeInput");
+
+const estimateBox = document.getElementById("estimateBox");
+const totalPriceEl = document.getElementById("totalPrice");
+const breakdownEl = document.getElementById("priceBreakdown");
+const statusEl = document.getElementById("status");
+
+/* hidden fields */
+const h_windows = document.getElementById("h_windows");
+const h_fly = document.getElementById("h_flyscreens");
+const h_tracks = document.getElementById("h_tracks");
+const h_postcode = document.getElementById("h_postcode");
+const h_incore = document.getElementById("h_incore");
+const h_minutes = document.getElementById("h_minutes");
+const h_hours = document.getElementById("h_hours");
+const h_estimate = document.getElementById("h_estimate");
+const h_summary = document.getElementById("h_summary");
+
+/* ========= Pricing ========= */
+function round5(n){ return Math.round(n/5)*5; }
+
+const CORE_POSTCODES = new Set([
+  "3198","3196","3195","3193","3197","3191","3192","3190","3199",
+  "3931","3934","3978","3173"
+]);
+
+function calc(){
+  const pc = (pcEl.value || "").trim();
+  if (pc.length < 4){
+    estimateBox.style.display = "none";
+    totalPriceEl.textContent = "$0";
+    breakdownEl.textContent = "";
+    // keep hidden fields in sync anyway
+    h_postcode.value = pc;
+    return;
+  }
+  estimateBox.style.display = "block";
+
+  const windows = Math.max(0, Number(windowsEl.value || 0));
+  const fly = Math.max(0, Number(flyEl.value || 0));
+  let tracks = Math.max(0, Number(tracksEl.value || 0));
+
+  // Minutes per item (efficiency improves after 15 windows)
+  const fast = windows > 15;
+  const minsPerWindow = fast ? 8 : 10;
+  const minsPerTrack  = fast ? 8 : 10;
+  const minsPerFly    = 3;
+
+  // Track buffer: +20% when tracks > 10 (applies to time, not $)
+  if (tracks > 10) tracks = tracks * 1.2;
+
+  const totalMins = (windows * minsPerWindow) + (tracks * minsPerTrack) + (fly * minsPerFly);
+  const hours = totalMins / 60;
+
+  let total = hours * 150;               // $150/hr (incl GST, as requested)
+  if (total < 150) total = 150;          // minimum
+  const inCore = CORE_POSTCODES.has(pc);
+  if (!inCore) total = total * 1.10;     // out-of-area loading
+  total = round5(total);
+
+  totalPriceEl.textContent = "$" + total;
+
+  const summaryParts = [];
+  if (windows) summaryParts.push(`${windows} windows`);
+  if (fly) summaryParts.push(`${fly} flyscreens`);
+  const rawTracks = Math.max(0, Number(tracksEl.value || 0));
+  if (rawTracks) summaryParts.push(`${rawTracks} tracks`);
+  summaryParts.push(inCore ? "Core area" : "Out of area (+10%)");
+  breakdownEl.textContent = summaryParts.join(" · ");
+
+  // Hidden fields for email
+  h_windows.value = windows;
+  h_fly.value = fly;
+  h_tracks.value = rawTracks;
+  h_postcode.value = pc;
+  h_incore.value = inCore ? "Yes" : "No";
+  h_minutes.value = totalMins.toFixed(1);
+  h_hours.value = hours.toFixed(2);
+  h_estimate.value = "$" + total;
+  h_summary.value = breakdownEl.textContent;
+}
+
+/* live update */
+["input","change","keyup","blur"].forEach(ev=>{
+  [windowsEl, flyEl, tracksEl, pcEl].forEach(el => el.addEventListener(ev, calc));
+});
+calc();
+
+/* gate submission: require postcode + at least windows entered */
+document.getElementById("quoteForm").addEventListener("submit", function(e){
+  calc(); // ensure latest
+  const pc = (pcEl.value || "").trim();
+  const windows = Number(windowsEl.value || 0);
+  if (pc.length < 4){
+    e.preventDefault();
+    alert("Please enter postcode first to see pricing.");
+    return;
+  }
+  if (windows <= 0){
+    e.preventDefault();
+    alert("Please enter number of windows.");
+    return;
+  }
+  statusEl.textContent = "Sending…";
+});
+</script>
+
+<div class="mobile-cta-bar">
+  <a href="tel:0411802259">Call</a>
+  <a href="sms:0411802259">SMS</a>
+  <a class="primary" href="#quoteForm">Book</a>
+</div>
+
+</body>
+</html>
